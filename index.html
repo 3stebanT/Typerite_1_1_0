@@ -20,6 +20,7 @@
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/vendor.css">
     <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/buscador.css">
 
     <!-- script
     ================================================== -->
@@ -1049,6 +1050,13 @@
 </li>
 
 <li class="current">
+    <a href="desarrollo_del_lenguaje.html">
+        <i data-lucide="message-circle" class="icono-menu"></i>
+        <span>Desarrollo del lenguaje</span>
+    </a>
+</li>
+
+<li class="current">
     <a href="page-about.html">
         <i data-lucide="users-round" class="icono-menu"></i>
         <span>Nosotras</span>
@@ -1124,15 +1132,15 @@
                     <label>
 
                         <span class="hide-content">
-                            Search for:
+                            Buscar:
                         </span>
 
                         <input type="search"
                                class="search-field"
-                               placeholder="Type Keywords"
+                               placeholder="Buscar..."
                                value=""
                                name="s"
-                               title="Search for:"
+                               title="Buscar"
                                autocomplete="off">
 
                     </label>
@@ -1140,16 +1148,16 @@
 
                     <input type="submit"
                            class="search-submit"
-                           value="Search">
+                           value="Buscar">
 
                 </form>
 
 
                 <a href="#0"
-                   title="Close Search"
+                   title="Cerrar buscador"
                    class="search-close">
 
-                    Close
+                    Cerrar
 
                 </a>
 
@@ -1173,7 +1181,7 @@
 
                 </svg>
 
-                <span>Search</span>
+                <span>Buscar</span>
 
             </a>
 
@@ -1504,7 +1512,7 @@
       <button type="button" class="ac-head" aria-expanded="false" aria-controls="ac-3-2"><span class="ac-num">2</span><span class="ac-name">Recurso audiovisual: método de habituación</span><span class="ac-icon" aria-hidden="true">+</span></button>
       <div class="ac-body" id="ac-3-2"><div class="ac-body-inner"><div class="ac-text">
         <p>Para complementar la explicación del Protocolo de Giro de Cabeza (<em>Head-Turn Preference Procedure, HPP</em>), se presenta el siguiente recurso audiovisual:</p>
-        <div class="vd-yt"><iframe src="https://www.youtube.com/embed/FuvX49q9ASc" title="Head Turn Protocol - English Language Toolkit, University of York" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <div class="vd-yt"><iframe src="https://www.youtube.com/embed/FuvX49q9ASc?enablejsapi=1" title="Head Turn Protocol - English Language Toolkit, University of York" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
         <p class="ac-cap">"Head Turn Protocol" — English Language Toolkit, University of York (2020)</p>
         <p>El video muestra en la práctica el método descrito en la lectura de Barón Birchenall et al. (2014): cómo se sienta al bebé frente al panel con las luces y el altavoz, y cómo su giro de cabeza hacia el estímulo sonoro permite a los investigadores medir cuánto tiempo atiende a cada tipo de sonido. Es útil porque muestra visualmente lo que la lectura describe de forma técnica: el montaje experimental, la reacción del bebé y la lógica detrás de la medición de la atención auditiva.</p>
       </div></div></div>
@@ -1706,7 +1714,7 @@
       <button type="button" class="ac-head" aria-expanded="false" aria-controls="ac-5-2"><span class="ac-num">2</span><span class="ac-name">Recurso audiovisual: método de habituación</span><span class="ac-icon" aria-hidden="true">+</span></button>
       <div class="ac-body" id="ac-5-2"><div class="ac-body-inner"><div class="ac-text">
         <p>Video sobre el paradigma intermodal de preferencia de mirada con niños pequeños. Muestra cómo se prepara el material, cómo se presenta al niño y cómo se analiza después hacia dónde mira.</p>
-        <div class="vd-yt"><iframe src="https://www.youtube.com/embed/4S7xh3yJ7-s" title="Paradigma intermodal de preferencia de mirada" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <div class="vd-yt"><iframe src="https://www.youtube.com/embed/4S7xh3yJ7-s?enablejsapi=1" title="Paradigma intermodal de preferencia de mirada" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
         <p>Este video muestra cómo se aplica el seguimiento ocular (eye-tracking) en bebés dentro del Infant Action Lab de la Universidad de Nueva York (NYU). Los bebés llevan puesto un rastreador ocular portátil, una cámara pequeña sujeta a la cabeza que registra hacia dónde dirigen la mirada mientras interactúan libremente con su madre y con objetos. Permite estudiar la atención visual del bebé en situaciones naturales, no solo frente a una pantalla. Ejemplo: cuándo mira el rostro de la madre, cuándo sigue el movimiento de sus manos o cómo usa la mirada para guiar el gateo o la marcha.</p>
       </div></div></div>
     </div>
@@ -1874,6 +1882,8 @@
     <script src="js/plugins.js"></script>
 
     <script src="js/main.js"></script>
+    <script src="js/buscador.js"></script>
+    <script src="js/videos.js"></script>
     <script>
 (function () {
 

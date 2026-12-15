@@ -1,0 +1,2568 @@
+<!DOCTYPE html>
+
+<html class="no-js" lang="es">
+
+<head>
+
+    <!--- basic page needs
+    ================================================== -->
+    <meta charset="utf-8">
+    <title>Desarrollo del lenguaje - Cognitiva</title>
+    <meta name="description" content="Etapas del desarrollo del lenguaje infantil, desde el balbuceo hasta las oraciones complejas">
+    <meta name="author" content="Cognitiva">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- mobile specific metas
+    ================================================== -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- CSS
+    ================================================== -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/vendor.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/buscador.css">
+
+    <!-- script
+    ================================================== -->
+    <script src="js/modernizr.js"></script>
+
+    <!-- favicons
+    ================================================== -->
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="manifest" href="site.webmanifest">
+
+</head>
+<style>
+
+.display-1 {
+    color: #211530;
+}
+
+.header__nav li.current a {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px;
+}
+
+.icono-menu {
+    width: 19px;
+    height: 19px;
+    min-width: 19px;
+    color: #211530;
+    stroke-width: 2.5;
+    flex-shrink: 0;
+}
+ 
+
+
+.header__nav li.current a span:last-child {
+    flex: 1;
+}
+
+/* ==================================================
+   TARJETAS DE TEMAS
+   ================================================== */
+ 
+.tc-seccion {
+    margin: 4rem 0 3rem;
+}
+ 
+.tc-seccion > h2 {
+    margin-bottom: 1rem;
+}
+ 
+.tc-intro {
+    margin-bottom: 3rem;
+}
+ 
+/* Contenedor: 5 columnas una al lado de la otra */
+.tc-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 2rem;
+    align-items: start;
+}
+ 
+ 
+/* ---------- Tarjeta ---------- */
+ 
+.tc-card {
+    position: relative;
+    background: #fff;
+    border: 1px solid #e4e4e4;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .10);
+    scroll-margin-top: 100px;
+ 
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease,
+        opacity .35s ease;
+}
+ 
+/* Se levanta y resalta al pasar el mouse */
+.tc-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 22px 40px rgba(0, 0, 0, .22);
+}
+ 
+/* Barra de color que aparece abajo al pasar el mouse */
+.tc-card::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 5px;
+    background: #339989;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .4s ease;
+}
+ 
+.tc-card:hover::after,
+.tc-card.abierta::after {
+    transform: scaleX(1);
+}
+ 
+ 
+/* ---------- Imagen + título ---------- */
+ 
+.tc-media {
+    position: relative;
+    height: 270px;
+    overflow: hidden;
+    background: #111;
+}
+ 
+.tc-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .7s ease;
+}
+ 
+.tc-card:hover .tc-media img {
+    transform: scale(1.1);
+}
+ 
+/* El degradado solo oscurece la parte baja:
+   la foto se sigue viendo casi completa */
+.tc-media::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 50%;
+    background: linear-gradient(to top, rgba(0, 0, 0, .78), rgba(0, 0, 0, 0));
+    pointer-events: none;
+}
+ 
+/* Número de la tarjeta */
+.tc-num {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+    width: 36px;
+    height: 36px;
+    line-height: 36px;
+    text-align: center;
+    border-radius: 50%;
+    background: #339989;
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .3);
+}
+ 
+/* Título: pequeño, pegado abajo, para dejar ver la imagen */
+.tc-title {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    margin: 0;
+    padding: 1.2rem 1.4rem;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: #fff;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, .6);
+}
+ 
+ 
+/* ---------- Botón "Ver más" ---------- */
+ 
+.tc-body {
+    padding: 1.4rem;
+}
+ 
+.tc-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .6rem;
+    width: 100%;
+    margin: 0;
+    padding: 1rem 1.2rem;
+    height: auto;
+    line-height: 1.2;
+    white-space: normal;
+    text-transform: none;
+    letter-spacing: 0;
+    font-family: inherit;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #fff;
+    background: #111;
+    border: 2px solid #111;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background .25s ease, border-color .25s ease, transform .2s ease;
+}
+ 
+.tc-btn:hover {
+    background: #339989;
+    border-color: #339989;
+}
+ 
+.tc-btn:active {
+    transform: scale(.97);
+}
+ 
+.tc-btn:focus-visible {
+    outline: 3px solid #339989;
+    outline-offset: 3px;
+}
+ 
+.tc-arrow {
+    display: inline-block;
+    transition: transform .4s ease;
+}
+ 
+.tc-btn[aria-expanded="true"] .tc-arrow {
+    transform: rotate(180deg);
+}
+ 
+ 
+/* ---------- Contenido que se despliega ---------- */
+ 
+.tc-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+        grid-template-rows .5s ease,
+        visibility 0s linear .5s;
+}
+ 
+.tc-card.abierta .tc-panel {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition:
+        grid-template-rows .5s ease,
+        visibility 0s;
+}
+ 
+.tc-panel-inner {
+    min-height: 0;
+    overflow: hidden;
+}
+ 
+.tc-content {
+    padding: .4rem 1.4rem 1.8rem;
+}
+ 
+.tc-content h4 {
+    margin: 1rem 0 1rem;
+    font-size: 1.8rem;
+}
+ 
+.tc-content p {
+    margin: 0 0 1.2rem;
+    font-size: 1.5rem;
+    line-height: 1.7;
+    color: #333;
+}
+ 
+.tc-content a.tc-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    font-weight: 700;
+    color: #111;
+    text-decoration: none;
+    border-bottom: 2px solid #111;
+    padding-bottom: 1px;
+}
+ 
+.tc-content a.tc-link:hover {
+    color: #339989;
+    border-color: #339989;
+}
+ 
+ 
+/* ---------- Cuando una tarjeta está abierta ---------- */
+ 
+/* La abierta ocupa todo el ancho */
+.tc-grid.hay-abierta .tc-card.abierta {
+    grid-column: 1 / -1;
+}
+ 
+.tc-card.abierta:hover {
+    transform: none;
+}
+ 
+.tc-card.abierta .tc-media {
+    height: 320px;
+}
+ 
+/* Las demás se bajan y se esconden */
+.tc-card.tc-oculta {
+    opacity: 0;
+    transform: translateY(40px) scale(.95);
+    pointer-events: none;
+}
+ 
+.tc-card[hidden] {
+    display: none;
+}
+ 
+ 
+/* ---------- Responsive ---------- */
+ 
+/* Tablet: 2 columnas (la quinta ocupa todo el ancho) */
+@media (max-width: 1000px) {
+ 
+    .tc-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+ 
+    .tc-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+ 
+}
+ 
+/* Móvil: una debajo de la otra */
+@media (max-width: 600px) {
+ 
+    .tc-grid {
+        grid-template-columns: 1fr;
+        gap: 2.4rem;
+    }
+ 
+    .tc-media,
+    .tc-card.abierta .tc-media {
+        height: 240px;
+    }
+ 
+    .tc-card:hover {
+        transform: translateY(-6px);
+    }
+ 
+}
+ 
+/* Respeta a quienes prefieren menos animaciones */
+@media (prefers-reduced-motion: reduce) {
+ 
+    .tc-card,
+    .tc-media img,
+    .tc-panel,
+    .tc-arrow {
+        transition: none;
+    }
+ 
+}
+ 
+
+
+
+
+
+
+    .logo-cognitivo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 50px;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    color: #211530;
+}
+
+
+    /* ==================================================
+   FUENTES CONSULTADAS
+   ================================================== */
+
+.src-section {
+    margin: 5rem 0 2rem;
+    text-align: center;
+}
+
+
+/* Botón de la nube */
+
+.src-toggle {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .5rem;
+    margin: 0;
+    padding: 1rem 2.4rem;
+    height: auto;
+    line-height: 1.2;
+    background: transparent;
+    border: 0;
+    border-radius: 14px;
+    color: #111;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+
+/* Nube */
+
+.src-cloud {
+    display: block;
+    font-size: 5.6rem;
+    line-height: 1;
+
+    filter: drop-shadow(
+        0 6px 8px rgba(0, 0, 0, .14)
+    );
+
+    animation: src-float 5s ease-in-out infinite;
+}
+
+
+/* Texto "Fuentes consultadas" */
+
+.src-label {
+    display: block;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    transition: opacity .2s;
+}
+
+
+/* Flecha */
+
+.src-chevron {
+    display: block;
+    font-size: 1.3rem;
+    line-height: 1;
+    transition: transform .4s ease;
+}
+
+
+/* Efecto al pasar el mouse */
+
+.src-toggle:hover .src-label {
+    opacity: .65;
+}
+
+
+/* Girar la flecha cuando se abre */
+
+.src-toggle[aria-expanded="true"] .src-chevron {
+    transform: rotate(180deg);
+}
+
+
+/* Animación de la nube */
+
+@keyframes src-float {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+
+}
+
+
+/* ==================================================
+   PANEL QUE SE ABRE
+   ================================================== */
+
+.src-panel {
+    display: grid;
+
+    grid-template-rows: 0fr;
+
+    opacity: 0;
+    visibility: hidden;
+
+    text-align: left;
+
+    transition:
+        grid-template-rows .55s ease,
+        opacity .4s ease,
+        visibility 0s linear .55s;
+}
+
+
+/* Panel abierto */
+
+.src-panel.open {
+
+    grid-template-rows: 1fr;
+
+    opacity: 1;
+
+    visibility: visible;
+
+    transition:
+        grid-template-rows .55s ease,
+        opacity .45s ease .05s,
+        visibility 0s;
+
+}
+
+
+/* Contenedor interno */
+
+.src-inner {
+    min-height: 0;
+    overflow: hidden;
+}
+
+
+/* Caja de fuentes */
+
+.src-box {
+
+    max-width: 900px;
+
+    margin: 2rem auto 0;
+
+    padding: 2.6rem;
+
+    background: #fff;
+
+    border: 1px solid #e2e2e2;
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, .12);
+
+}
+
+
+/* Título */
+
+.entry__content .src-box h3 {
+
+    margin: 0 0 2rem;
+
+    padding-bottom: 1rem;
+
+    border-bottom: 2px solid #111;
+
+    font-size: 2rem;
+
+    color: #111;
+
+}
+
+
+/* Lista */
+
+.entry__content .src-list {
+
+    list-style: none;
+
+    margin: 0;
+
+    padding: 0;
+
+}
+
+
+/* Cada fuente */
+
+.entry__content .src-item {
+
+    margin: 0;
+
+    padding: 1.5rem 1.8rem;
+
+    background: #f7f7f7;
+
+    border-left: 4px solid #111;
+
+    border-radius: 0 8px 8px 0;
+
+}
+
+
+/* Separación entre fuentes */
+
+.entry__content .src-item + .src-item {
+
+    margin-top: 1.4rem;
+
+}
+
+
+/* Texto de la referencia */
+
+.entry__content .src-ref {
+
+    margin: 0 0 .9rem;
+
+    font-size: 1.6rem;
+
+    line-height: 1.6;
+
+    color: #333;
+
+}
+
+
+/* Enlace */
+
+.entry__content .src-link {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: .6rem;
+
+    font-weight: 700;
+
+    color: #111;
+
+    text-decoration: none;
+
+    border-bottom: 2px solid #111;
+
+    padding-bottom: 1px;
+
+}
+
+
+/* Flecha del enlace */
+
+.entry__content .src-link::before {
+
+    content: "→";
+
+    display: inline-block;
+
+    transition: transform .2s;
+
+}
+
+
+/* Hover del enlace */
+
+.entry__content .src-link:hover {
+
+    opacity: .65;
+
+}
+
+
+/* Animación de la flecha */
+
+.entry__content .src-link:hover::before {
+
+    transform: translateX(4px);
+
+}
+
+
+/* ==================================================
+   ANIMACIÓN DE LAS FUENTES
+   ================================================== */
+
+.src-panel.open .src-item {
+
+    animation: src-in .5s ease both;
+
+}
+
+
+.src-panel.open .src-item:nth-child(2) {
+
+    animation-delay: .08s;
+
+}
+
+
+.src-panel.open .src-item:nth-child(3) {
+
+    animation-delay: .16s;
+
+}
+
+
+.src-panel.open .src-item:nth-child(4) {
+
+    animation-delay: .24s;
+
+}
+
+
+@keyframes src-in {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(-8px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: none;
+
+    }
+
+}
+
+
+/* ==================================================
+   MÓVIL
+   ================================================== */
+
+@media (max-width: 600px) {
+
+    .src-box {
+        padding: 1.6rem;
+    }
+
+    .entry__content .src-item {
+        padding: 1.2rem 1.3rem;
+    }
+
+}
+
+    .header__social {
+        display: flex;
+        gap: 15px;
+    }
+
+/* ==================================================
+   LÍNEA SEPARADORA
+   ================================================== */
+
+.linea-separadora {
+    width: 100%;
+    height: 1px;
+    background: #898989;
+    margin: 40px 0;
+}
+
+
+/* ==================================================
+   SEPARACIÓN ENTRE LAS PUBLICACIONES DEL MENÚ
+   ================================================== */
+
+.header__nav .sub-menu li {
+    margin-bottom: 8px;
+}
+
+.header__nav .sub-menu li:last-child {
+    margin-bottom: 0;
+}
+
+
+/* ==================================================
+   ESPACIO INTERNO DE CADA PUBLICACIÓN
+   ================================================== */
+
+.header__nav .sub-menu li a {
+    display: block;
+    padding: 8px 0;
+    line-height: 1.4;
+}
+
+
+/* ==================================================
+   SEPARACIÓN ENTRE NÚMERO Y TEXTO
+   ================================================== */
+
+.header__nav .sub-menu li a.publicacion-link{
+    display: flex !important;
+    align-items: flex-start;
+    width: 100%;
+}
+.header__nav li.current a {
+    color: #DBC9F9 !important;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.header__nav li.current a:hover {
+    color: #211530 !important;
+}
+
+/* Número */
+
+.numero-publicacion {
+    display: block;
+    flex: 0 0 35px;
+    width: 35px;
+    margin-right: 10px;
+    font-weight: 600;
+}
+
+
+/* Texto */
+
+.texto-publicacion {
+    display: block;
+    flex: 1;
+}
+
+</style>
+
+<style>
+:root{
+  --lila-1:#D6B6EE; --lila-2:#E3CDF5; --lila-3:#EFE3FB; --lila-4:#F8F2FF;
+  --tinta:#2d1b45; --violeta:#5a3590;
+  --sombra:0 1px 2px rgba(45,27,69,.06),0 10px 30px rgba(45,27,69,.10);
+}
+ 
+/* ---------- Sección y tarjetas (colores lilas) ---------- */
+.tc-seccion{padding:4rem;background:linear-gradient(180deg,var(--lila-4) 0%,#fff 95%);border:1px solid var(--lila-2);border-radius:28px}
+.tc-seccion > h2{color:var(--tinta)}
+.tc-card{background:#fff;border:1px solid var(--lila-2);border-radius:22px;box-shadow:var(--sombra)}
+.tc-card:hover{border-color:var(--lila-1);box-shadow:0 2px 4px rgba(45,27,69,.06),0 28px 50px rgba(90,53,144,.25)}
+.tc-card.abierta{border-color:var(--lila-1);box-shadow:0 2px 4px rgba(45,27,69,.06),0 28px 60px rgba(90,53,144,.22)}
+.tc-card::after{height:5px;background:linear-gradient(90deg,var(--lila-1),var(--violeta))}
+.tc-media{background:linear-gradient(135deg,var(--lila-1),var(--lila-3))}
+.tc-media::after{height:55%;background:linear-gradient(to top,rgba(45,27,69,.9) 0%,rgba(45,27,69,.4) 40%,rgba(45,27,69,0) 100%)}
+.tc-num{background:var(--tinta);color:#fff}
+.tc-title{text-shadow:none;letter-spacing:.02em}
+.tc-title::after{content:"";display:block;width:36px;height:3px;margin-top:.8rem;border-radius:2px;background:var(--lila-1);transition:width .35s}
+.tc-card:hover .tc-title::after{width:72px}
+.tc-btn{background:var(--tinta);border:2px solid var(--tinta);border-radius:12px;color:#fff}
+.tc-btn:hover,.tc-btn:focus{background:var(--violeta);border-color:var(--violeta);color:#fff}
+.tc-btn:focus-visible,.ac-head:focus-visible,.qz-opt:focus-visible,.qz-next:focus-visible{outline:3px solid var(--violeta);outline-offset:3px}
+.tc-content a.tc-link{color:var(--tinta);border-bottom:2px solid var(--lila-1)}
+.tc-content a.tc-link:hover{color:var(--tinta);background:var(--lila-3);border-color:var(--violeta)}
+.tc-content p{color:var(--tinta)}
+ 
+/* ---------- Secciones desplegables ---------- */
+.ac-item{margin:0 0 1.2rem;background:#fff;border:1px solid var(--lila-2);border-radius:14px;overflow:hidden;transition:border-color .3s,box-shadow .3s}
+.ac-item:hover{border-color:var(--lila-1)}
+.ac-item.open{border-color:var(--lila-1);box-shadow:0 10px 24px rgba(90,53,144,.14)}
+.ac-head{display:flex;align-items:center;gap:1.2rem;width:100%;margin:0;padding:1.3rem 1.6rem;height:auto;line-height:1.3;white-space:normal;text-align:left;text-transform:none;letter-spacing:0;font-family:inherit;font-size:1.7rem;font-weight:700;color:var(--tinta);background:#fff;border:0;border-radius:0;cursor:pointer;transition:background .25s}
+.ac-head:hover,.ac-head:focus{color:var(--tinta);background:var(--lila-4)}
+.ac-item.open .ac-head,.ac-item.open .ac-head:hover,.ac-item.open .ac-head:focus{background:var(--lila-3)}
+.ac-num{flex:none;width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background:var(--lila-2);color:var(--tinta);font-size:1.3rem;font-weight:700;transition:background .3s,color .3s}
+.ac-item.open .ac-num{background:var(--tinta);color:#fff}
+.ac-name{flex:1;min-width:0}
+.ac-icon{flex:none;font-size:2.4rem;line-height:1;color:var(--violeta);transition:transform .35s}
+.ac-item.open .ac-icon{transform:rotate(45deg)}
+.ac-body{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s ease,visibility 0s linear .45s}
+.ac-item.open .ac-body{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .45s ease,visibility 0s}
+.ac-body-inner{min-height:0;overflow:hidden}
+.ac-text{padding:1.8rem 1.8rem 2rem;background:#fff;border-top:1px solid var(--lila-2)}
+.ac-text p:last-child{margin-bottom:0}
+.ac-text ul,.ac-text ol{margin:0 0 1.2rem 2rem;padding:0}
+.ac-text li{margin:0 0 .8rem;font-size:1.5rem;line-height:1.7;color:var(--tinta)}
+.ac-text h4,.ac-text h5{color:var(--tinta)}
+.ac-text h5{margin:1.4rem 0 .8rem;font-size:1.6rem}
+.ac-text blockquote{margin:1.2rem 0;padding:1.2rem 1.6rem;background:var(--lila-4);border:1px solid var(--lila-2);border-left:5px solid var(--violeta);border-radius:0 12px 12px 0;font-size:1.5rem}
+.ac-text blockquote p{margin:0}
+.ac-cap{text-align:center;font-weight:700;font-size:1.4rem}
+.ac-img{display:block;max-width:100%;max-height:380px;margin:1.2rem auto 0;border-radius:12px;box-shadow:0 8px 25px rgba(90,53,144,.2)}
+@media(max-width:480px){.tc-seccion{padding:1.4rem}.ac-head{padding:1.1rem 1.2rem;font-size:1.55rem}.ac-text{padding:1.4rem 1.2rem 1.6rem}}
+ 
+/* Lecturas */
+.rd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem}
+.rd-card{padding:1.8rem;background:var(--lila-4);border:1px solid var(--lila-2);border-radius:12px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.rd-card:hover{transform:translateY(-4px);border-color:var(--lila-1);box-shadow:0 10px 22px rgba(90,53,144,.12)}
+.rd-card h4{margin:0 0 1rem}
+@media(max-width:700px){.rd-grid{grid-template-columns:1fr}.tc-seccion{padding:2.2rem}}
+ 
+/* Videos */
+.vd-box video{display:block;width:100%;max-width:800px;height:auto;margin:0 auto;background:var(--tinta);border-radius:12px;box-shadow:0 8px 25px rgba(90,53,144,.25)}
+.vd-yt{position:relative;width:100%;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;background:var(--tinta);margin:1rem 0;box-shadow:0 8px 25px rgba(90,53,144,.25)}
+.vd-yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vd-link{display:flex;justify-content:center;margin:1.6rem 0 .6rem}
+.vd-link img{width:110px;height:110px;object-fit:contain;transition:transform .25s,filter .25s}
+.vd-link:hover img{transform:scale(1.12);filter:brightness(1.12)}
+ 
+</style>
+
+<style>
+/* Tarjetas un poco más anchas (solo en pantallas grandes) */
+@media (min-width: 1001px) {
+
+    .tc-seccion {
+        padding: 2rem;          /* antes 4rem */
+        margin-left: -2rem;     /* la sección se extiende un poco hacia los lados */
+        margin-right: -2rem;
+    }
+
+    .tc-grid {
+        gap: 1.4rem;            /* antes 2rem */
+    }
+}
+
+/* Tablet y móvil: se ajusta el relleno para no perder ancho */
+@media (max-width: 1000px) {
+    .tc-seccion { padding: 2rem; }
+}
+</style>
+
+<style>
+/* ==================================================
+   AJUSTES PROPIOS DE DESARROLLO DEL LENGUAJE
+   ================================================== */
+
+/* 4 tarjetas en fila (Teorías tiene 5) */
+@media (min-width: 1001px) {
+    .tc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Edad de cada etapa, debajo del título */
+.tc-edad { display: block; margin-top: .4rem; font-size: 1.4rem; font-weight: 400; color: var(--lila-2); }
+
+/* Mientras no exista la imagen de la tarjeta se ve un icono */
+.tc-sin-foto { display: none; }
+.sin-imagen img { display: none; }
+.sin-imagen .tc-sin-foto { display: block; position: absolute; top: 36%; left: 50%; width: 80px; height: 80px; transform: translate(-50%, -50%); color: var(--violeta); stroke-width: 1.4; }
+
+/* Videos verticales (YouTube Shorts) */
+.vd-short { position: relative; width: 100%; max-width: 340px; aspect-ratio: 9 / 16; margin: 1rem auto; overflow: hidden; border-radius: 14px; background: var(--tinta); box-shadow: 0 8px 25px rgba(90,53,144,.25); }
+.vd-short iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+</style>
+
+<style>
+/* ¿Sabías que…? (igual que en Desarrollo Moral) */
+:root { --ambar: #F5B700; }   /* solo para la luz del bombillo */
+
+.dc-btn:focus-visible { outline: 3px solid var(--violeta); outline-offset: 3px; }
+
+/* ==================================================
+   BOMBILLO DE DATOS CURIOSOS
+   ================================================== */
+
+.dc {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    margin: 1rem 0 1.8rem;
+}
+
+.dc-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .8rem;
+    margin: 0;
+    padding: .3rem .5rem .3rem 1.4rem;
+    height: auto;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: visible;
+    text-overflow: clip;
+    text-transform: none;
+    letter-spacing: 0;
+    font-family: inherit;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--tinta);
+    background: var(--lila-4);
+    border: 1px solid var(--lila-2);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+
+.dc-btn:hover,
+.dc-btn:focus {
+    color: var(--tinta);
+    background: var(--lila-3);
+    border-color: var(--lila-1);
+    box-shadow: 0 6px 16px rgba(90, 53, 144, .15);
+}
+
+.dc.on .dc-btn {
+    background: var(--lila-3);
+    border-color: var(--lila-1);
+}
+
+/* Bombillo (pequeño) */
+.dc-bulb {
+    position: relative;
+    flex: none;
+    width: 48px;
+    height: 48px;
+}
+
+/* Halo de luz que late */
+.dc-bulb::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 226, 122, .65) 0%, rgba(255, 226, 122, 0) 68%);
+    animation: dc-halo 2.6s ease-in-out infinite;
+}
+
+.dc-svg {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    transform-origin: 50% 6%;
+    animation: dc-sway 3.2s ease-in-out infinite;
+}
+
+.dc-glass {
+    fill: var(--lila-3);
+    stroke: var(--tinta);
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+    animation: dc-glow 2.6s ease-in-out infinite;
+}
+
+.dc-fil {
+    fill: none;
+    stroke: var(--tinta);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.dc-base {
+    fill: var(--tinta);
+}
+
+.dc-rays line {
+    stroke: var(--ambar);
+    stroke-width: 3;
+    stroke-linecap: round;
+    opacity: .15;
+    animation: dc-rays 2.6s ease-in-out infinite;
+}
+
+.dc-rays line:nth-child(2) { animation-delay: .25s; }
+.dc-rays line:nth-child(3) { animation-delay: .5s; }
+.dc-rays line:nth-child(4) { animation-delay: .75s; }
+.dc-rays line:nth-child(5) { animation-delay: 1s; }
+
+/* Encendido (cuando se abre el dato) */
+.dc.on .dc-glass {
+    fill: #FFE27A;
+    animation: none;
+}
+
+.dc.on .dc-svg {
+    filter: drop-shadow(0 0 7px rgba(245, 183, 0, .75));
+}
+
+.dc.on .dc-rays line {
+    animation: dc-rays-on 2s ease-in-out infinite;
+}
+
+@keyframes dc-sway {
+    0%, 100% { transform: rotate(-4deg); }
+    50%      { transform: rotate(4deg); }
+}
+
+@keyframes dc-halo {
+    0%, 100% { transform: scale(.8); opacity: .45; }
+    50%      { transform: scale(1.15); opacity: 1; }
+}
+
+@keyframes dc-glow {
+    0%, 100% { fill: #EFE3FB; }
+    50%      { fill: #FFF0B3; }
+}
+
+@keyframes dc-rays {
+    0%, 100% { opacity: .1; }
+    50%      { opacity: 1; }
+}
+
+@keyframes dc-rays-on {
+    0%, 100% { opacity: .7; }
+    50%      { opacity: 1; }
+}
+
+/* Globo con el dato */
+.dc-pop {
+    display: grid;
+    grid-template-rows: 0fr;
+    width: min(100%, 520px);
+    visibility: hidden;
+    transition:
+        grid-template-rows .45s ease,
+        visibility 0s linear .45s;
+}
+
+.dc.on .dc-pop {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition:
+        grid-template-rows .45s ease,
+        visibility 0s;
+}
+
+.dc-pop-inner {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.dc-card {
+    position: relative;
+    margin-top: 12px;
+    padding: 1.8rem 2rem;
+    background: var(--lila-4);
+    border: 1px solid var(--lila-1);
+    border-left: 5px solid var(--ambar);
+    border-radius: 14px;
+    box-shadow: 0 8px 22px rgba(90, 53, 144, .14);
+}
+
+/* Piquito que apunta al bombillo */
+.dc-card::before {
+    content: "";
+    position: absolute;
+    top: -7px;
+    right: 22px;
+    width: 12px;
+    height: 12px;
+    background: var(--lila-4);
+    border-top: 1px solid var(--lila-1);
+    border-left: 1px solid var(--lila-1);
+    transform: rotate(45deg);
+}
+
+.dc-tag {
+    display: inline-block;
+    margin-bottom: .8rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--violeta);
+}
+
+.dc-card p {
+    margin: 0 0 1rem;
+    font-size: 1.5rem;
+    line-height: 1.7;
+    color: var(--tinta);
+}
+
+.dc-img { max-height: 260px; }
+
+.dc-card p:last-child {
+    margin-bottom: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dc-pop { transition: none; }
+    .dc-svg, .dc-glass, .dc-rays line, .dc-bulb::before { animation: none; }
+    .dc-rays line { opacity: .6; }
+}
+</style>
+
+<body class="ss-bg-white">
+
+    <!-- preloader
+    ================================================== -->
+    <div id="preloader">
+        <div id="loader" class="dots-fade">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+    </div>
+
+
+    <div id="top" class="s-wrap site-wrapper">
+
+        <!-- site header
+        ================================================== -->
+        <header class="s-header header">
+
+            <div class="header__top">
+
+    <div class="header__logo">
+
+        <a class="site-logo" href="index.html">
+            <span class="logo-cognitivo">Cognitiva.</span>
+        </a>
+
+    </div>
+
+</div>
+
+
+            <!-- ==================================================
+                 MENÚ DE NAVEGACIÓN
+                 Contiene los enlaces principales del sitio.
+                 ================================================== -->
+            <nav class="header__nav-wrap">
+
+                <ul class="header__nav">
+
+                    <!-- Enlace a la página principal -->
+                    <li class="current">
+    <a href="index.html">
+        <i data-lucide="house" class="icono-menu"></i>
+        <span>Inicio</span>
+    </a>
+</li>
+
+<li class="current">
+    <a href="caso_tema_2.html">
+        <i data-lucide="user-round" class="icono-menu"></i>
+        <span>Desarrollo Moral y competencias ciudadanas</span>
+    </a>
+</li>
+
+<li class="current">
+    <a href="desarrollo_del_lenguaje.html">
+        <i data-lucide="message-circle" class="icono-menu"></i>
+        <span>Desarrollo del lenguaje</span>
+    </a>
+</li>
+
+<li class="current">
+    <a href="page-about.html">
+        <i data-lucide="users-round" class="icono-menu"></i>
+        <span>Nosotras</span>
+    </a>
+</li>
+                   
+
+
+                    
+
+                </ul>
+                <!-- Fin del menú de navegación -->
+
+
+
+                <!-- end header__nav -->
+
+
+                <ul class="header__social">
+                    <li class="ss-facebook">
+                        <a href="#0">
+                            <span class="screen-reader-text">
+                                Facebook
+                            </span>
+                        </a>
+                    </li>
+                    <li class="ss-twitter">
+                        <a href="#0">
+                            <span class="screen-reader-text">
+                                Twitter
+                            </span>
+                        </a>
+                    </li>
+                    <li class="ss-instagram">
+                        <a href="#0">
+                            <span class="screen-reader-text">
+                                Instagram
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- end header__nav-wrap -->
+
+
+            <!-- menu toggle -->
+
+            <a href="#0" class="header__menu-toggle">
+
+                <span>Menu</span>
+
+            </a>
+
+        </header>
+
+        <!-- end s-header -->
+
+
+
+        <!-- search
+        ================================================== -->
+
+        <div class="s-search">
+
+            <div class="search-block">
+
+                <form role="search"
+                      method="get"
+                      class="search-form"
+                      action="#">
+
+                    <label>
+
+                        <span class="hide-content">
+                            Buscar:
+                        </span>
+
+                        <input type="search"
+                               class="search-field"
+                               placeholder="Buscar..."
+                               value=""
+                               name="s"
+                               title="Buscar"
+                               autocomplete="off">
+
+                    </label>
+
+
+                    <input type="submit"
+                           class="search-submit"
+                           value="Buscar">
+
+                </form>
+
+
+                <a href="#0"
+                   title="Cerrar buscador"
+                   class="search-close">
+
+                    Cerrar
+
+                </a>
+
+            </div>
+
+            <!-- end search-block -->
+
+
+            <!-- search modal trigger -->
+
+            <a href="#0" class="search-trigger">
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     width="24"
+                     height="24"
+                     viewBox="0 0 24 24"
+                     style="fill:rgba(0, 0, 0, 1);transform:;-ms-filter:">
+
+                    <path d="M10,18c1.846,0,3.543-0.635,4.897-1.688l4.396,4.396l1.414-1.414l-4.396-4.396C17.365,13.543,18,11.846,18,10 c0-4.411-3.589-8-8-8s-8,3.589-8,8S5.589,18,10,18z M10,4c3.309,0,6,2.691,6,6s-2.691,6-6,6s-6-2.691-6-6S6.691,4,10,4z">
+                    </path>
+
+                </svg>
+
+                <span>Buscar</span>
+
+            </a>
+
+
+            <span class="search-line"></span>
+
+        </div>
+
+        <!-- end s-search -->
+
+
+
+        <!-- site content
+        ================================================== -->
+
+        <div class="s-content content">
+
+            <main class="row content__page">
+
+                <section class="column large-full entry format-standard">
+                    <!-- Título -->
+
+                    <div class="content__page-header">
+
+                        <h1 class="display-1">
+
+                            Desarrollo del lenguaje
+
+                        </h1>
+
+                    </div>
+
+                    <!-- end content__page-header -->
+ 
+<section class="tc-seccion" id="temas">
+
+    <h2>Explora las etapas</h2>
+
+    <div class="tc-grid" id="tc-grid">
+
+        <!-- ================= TARJETA 1: Etapa prelingüística ================= -->
+        <article class="tc-card">
+
+            <!-- IMAGEN DE LA TARJETA 1: guárdala como images/desarrollo_del_lenguaje/tarjeta_1.jpg y aparecerá sola -->
+            <div class="tc-media">
+                <span class="tc-num">1</span>
+                <i data-lucide="baby" class="tc-sin-foto" aria-hidden="true"></i>
+                <img src="images/desarrollo_del_lenguaje/tarjeta_1.jpg" alt="Bebé en la etapa prelingüística" onerror="this.parentNode.classList.add('sin-imagen')">
+                <h3 class="tc-title">Etapa prelingüística<span class="tc-edad">0 a 12 meses</span></h3>
+            </div>
+
+            <div class="tc-body">
+                <button type="button" class="tc-btn" aria-expanded="false" aria-controls="tc-panel-1">
+                    <span class="tc-btn-text">Ver más</span>
+                    <span class="tc-arrow" aria-hidden="true">▾</span>
+                </button>
+            </div>
+
+            <div class="tc-panel" id="tc-panel-1">
+                <div class="tc-panel-inner">
+                    <div class="tc-content">
+
+                        <!-- ===== BOMBILLO: ¿SABÍAS QUE…? ===== -->
+                        <div class="dc">
+                            <button type="button" class="dc-btn" aria-expanded="false" aria-controls="dc-1">
+                            <span class="dc-label">¿Sabías que…?</span>
+                            <span class="dc-bulb">
+                            <svg class="dc-svg" viewBox="0 0 64 64" aria-hidden="true">
+                            <g class="dc-rays">
+                            <line x1="32" y1="3" x2="32" y2="9"/>
+                            <line x1="10" y1="11" x2="14.5" y2="15.5"/>
+                            <line x1="54" y1="11" x2="49.5" y2="15.5"/>
+                            <line x1="3" y1="29" x2="9" y2="29"/>
+                            <line x1="61" y1="29" x2="55" y2="29"/>
+                            </g>
+                            <path class="dc-glass" d="M32 12c-9.4 0-17 7.4-17 16.6 0 5.6 2.8 9.4 5.6 12.6 1.7 1.9 2.4 3.7 2.4 5.8v1h18v-1c0-2.1.7-3.9 2.4-5.8 2.8-3.2 5.6-7 5.6-12.6C49 19.4 41.4 12 32 12z"/>
+                            <path class="dc-fil" d="M26 31l4 5 2-3 2 3 4-5"/>
+                            <rect class="dc-base" x="23" y="49" width="18" height="4" rx="2"/>
+                            <rect class="dc-base" x="25" y="54" width="14" height="4" rx="2"/>
+                            <path class="dc-base" d="M29 59h6a3 3 0 0 1-6 0z"/>
+                            </svg>
+                            </span>
+                            </button>
+
+                            <div class="dc-pop" id="dc-1">
+                                <div class="dc-pop-inner">
+                                    <div class="dc-card">
+                                        <span class="dc-tag">Dato curioso</span>
+                                        <p>Al balbucear entre los 5 y 12 meses, los bebés tienden a abrir más el lado derecho de la boca que el izquierdo, lo que se relaciona con la actividad del lado izquierdo del cerebro, clave en el lenguaje, a diferencia de cuando sonríen, donde predomina la asimetría izquierda (Holowka y Petitto, 2002, citado en Gross, 2007).</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 1. ¿En qué consiste? -->
+                        <div class="ac-item">
+                            <button type="button" class="ac-head" aria-expanded="false" aria-controls="ac-1-1">
+                                <span class="ac-num">1</span>
+                                <span class="ac-name">¿En qué consiste?</span>
+                                <span class="ac-icon" aria-hidden="true">+</span>
+                            </button>
+                            <div class="ac-body" id="ac-1-1">
+                                <div class="ac-body-inner">
+                                    <div class="ac-text">
+                                        <p>Según Gross (2007), el lenguaje suele desarrollarse siguiendo una secuencia parecida en los niños sin importar su idioma o cultura, aunque el ritmo puede cambiar de un bebé a otro y siempre necesita que el niño escuche o esté expuesto al lenguaje.</p>
+                                        <p>La etapa prelingüística va de los 0 a los 12 meses, es decir, antes de que aparezcan las primeras palabras con significado.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2. ¿Qué produce el bebé? -->
+                        <div class="ac-item">
+                            <button type="button" class="ac-head" aria-expanded="false" aria-controls="ac-1-2">
+                                <span class="ac-num">2</span>
+                                <span class="ac-name">¿Qué produce el bebé?</span>
+                                <span class="ac-icon" aria-hidden="true">+</span>
+                            </button>
+                            <div class="ac-body" id="ac-1-2">
+                                <div class="ac-body-inner">
+                                    <div class="ac-text">
+                                        <ul>
+                                        <li><strong>Primeros sonidos y llanto:</strong> en su primer año, los recién nacidos emiten diversos sonidos con sus órganos vocales antes de poder hablar. En el primer mes, el llanto es lo que más predomina.</li>
+                                        <li><strong>Balbuceo (suele empezar entre los 6 y 9 meses):</strong> es el gran avance del primer año. El bebé empieza a juntar consonantes y vocales (como <em>ma</em> y <em>pa</em>) y a repetirlas, formando sílabas repetidas como <em>mama</em> o <em>papa</em>, o repitiendo sonidos una y otra vez cerca del año, como <em>dadada</em>, un fenómeno llamado <strong>ecolalia</strong>. En este momento todavía no tienen un significado.</li>
+                                        <li><strong>Juego vocal, entonación y ajuste al idioma:</strong> el bebé hace muchos sonidos, sobre todo cuando está solo en su cuna (balbuceo espontáneo), imitando subidas y bajadas de tono y ritmos parecidos al habla normal. Al principio hace pocos sonidos, luego prueba casi todos los posibles (<strong>expansión fonémica</strong>) y cerca de los 9 o 10 meses se concentra sobre todo en los sonidos de su propio idioma (<strong>contracción fonémica</strong>).</li>
+                                        <li><strong>Balbuceo en señas:</strong> cuando un bebé crece con padres sordos y está expuesto a lenguaje de señas, también hace movimientos rítmicos con las manos que funcionan como un “balbuceo” en señas (balbuceo silente), diferentes a los movimientos al azar de otros bebés (Petitto et al., 2001, citado en Gross, 2007).</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3. ¿Qué comprende el bebé? -->
+                        <div class="ac-item">
+                            <button type="button" class="ac-head" aria-expanded="false" aria-controls="ac-1-3">
+                                <span class="ac-num">3</span>
+                                <span class="ac-name">¿Qué comprende el bebé?</span>
+                                <span class="ac-icon" aria-hidden="true">+</span>
+                            </button>
+                            <div class="ac-body" id="ac-1-3">
+                                <div class="ac-body-inner">
+                                    <div class="ac-text">
+                                        <ul>
+                                        <li><strong>Diferenciar sonidos del habla y llantos:</strong> con el tiempo, los padres van reconociendo distintos tipos de llanto (Gustafson y Harris, 1990, citado en Gross, 2007). Por su parte, los bebés pueden notar la diferencia entre sonidos muy parecidos como “ba” y “pa”, una habilidad llamada <strong>percepción categórica del habla</strong> que probablemente traen desde el nacimiento (Aslin et al., 1983, citado en Gross, 2007).</li>
+                                        <li><strong>Reconocer sonidos de idiomas:</strong> hacia los 2 meses, los bebés pueden distinguir sonidos básicos de distintos idiomas del mundo (Kuhl et al., 1992, citado en Gross, 2007), y alrededor de los 9-10 meses se van adaptando más a los sonidos del idioma que escuchan en su entorno.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 4. Ejemplos cotidianos -->
+                        <div class="ac-item">
+                            <button type="button" class="ac-head" aria-expanded="false" aria-controls="ac-1-4">
+                                <span class="ac-num">4</span>
+                                <span class="ac-name">Ejemplos cotidianos</span>
+                                <span class="ac-icon" aria-hidden="true">+</span>
+                            </button>
+                            <div class="ac-body" id="ac-1-4">
+                                <div class="ac-body-inner">
+                                    <div class="ac-text">
+                                        <ul>
+                                        <li><strong>Producción:</strong> un bebé de 8 meses está solo en su cuna jugando y repite “ma-ma-ma” o “ba-ba” con distintos tonos de voz, pero no está llamando a su mamá ni pidiendo un baño.</li>
+                                        <li><strong>Comprensión:</strong> un bebé de pocos meses reacciona distinto si escucha “ba” o “pa” (percepción categórica del habla) y, cerca de los 9-10 meses, los sonidos que hace ya se parecen más al idioma que se habla en su casa que a otros idiomas.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 5. Video -->
+                        <div class="ac-item">
+                            <button type="button" class="ac-head" aria-expanded="false" aria-controls="ac-1-5">
+                                <span class="ac-num">5</span>
+                                <span class="ac-name">Video</span>
+                                <span class="ac-icon" aria-hidden="true">+</span>
+                            </button>
+                            <div class="ac-body" id="ac-1-5">
+                                <div class="ac-body-inner">
+                                    <div class="ac-text">
+                                        <!-- VIDEO DE LA TARJETA 1 (YouTube Short). Para cambiarlo, reemplaza el código después de /embed/ -->
+                                        <div class="vd-short"><iframe data-src="https://www.youtube.com/embed/RYwNpseCpLM?enablejsapi=1" title="Video de la tarjeta 1" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 6. Lectura en español e inglés -->
+                        <div class="ac-item">
+                            <button type="button" class="ac-head" aria-expanded="false" aria-controls="ac-1-6">
+                                <span class="ac-num">6</span>
+                                <span class="ac-name">Lectura en español e inglés</span>
+                                <span class="ac-icon" aria-hidden="true">+</span>
+                            </button>
+                            <div class="ac-body" id="ac-1-6">
+                                <div class="ac-body-inner">
+                                    <div class="ac-text">
+                                        <div class="rd-grid">
+                                        <div class="rd-card">
+                                        <h4>Lectura en español</h4>
+                                        <p>Artículo académico que revisa los planteamientos sobre la primera etapa de la adquisición del lenguaje, destacando cómo el bebé discrimina sonidos, percibe patrones recurrentes del habla y desarrolla conductas comunicativas antes de producir palabras o frases.</p>
+                                        <a class="tc-link" href="https://static.elsevier.es/multimedia/02144603/0000000400000004/v0_201308011158/13152654/v0_201308011159/es/309v04n04a13152654pdf001.pdf?idApp=UINPBA00004N&amp;text&amp;hl=es-CO" target="_blank" rel="noopener">→ Ingresar a la fuente</a>
+                                        </div>
+                                        <div class="rd-card">
+                                        <h4>Lectura en inglés</h4>
+                                        <p>Artículo que analiza las etapas de la adquisición de la primera lengua desde los sonidos iniciales, la sensibilidad a los sonidos del habla y el balbuceo hasta las primeras palabras y estructuras gramaticales, señalando las diferencias individuales en el ritmo de desarrollo.</p>
+                                        <a class="tc-link" href="http://www.ijelr.in/4.3.17a/428-435%20ROUZBEH%20HANIFI.pdf" target="_blank" rel="noopener">→ Ingresar a la fuente</a>
+                                        </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 7. Página web recomendada -->
+                        <div class="ac-item">
+                            <button type="button" class="ac-head" aria-expanded="false" aria-controls="ac-1-7">
+                                <span class="ac-num">7</span>
+                                <span class="ac-name">Página web recomendada</span>
+                                <span class="ac-icon" aria-hidden="true">+</span>
+                            </button>
+                            <div class="ac-body" id="ac-1-7">
+                                <div class="ac-body-inner">
+                                    <div class="ac-text">
+                                        <p>Sitio de una institución hospitalaria pediátrica que detalla de forma clara los hitos del primer año (llanto, juego vocal, balbuceo y comprensión temprana) junto con ejemplos prácticos de interacción cotidiana para acompañar el desarrollo comunicativo del bebé.</p>
+                                        <p><strong>Great Ormond Street Hospital (GOSH).</strong> <em>Speech and language development from birth to 12 months</em>.</p>
+                                        <a class="tc-link" href="https://www.gosh.nhs.uk/conditions-and-treatments/procedures-and-treatments/speech-and-language-development-birth-12-months/?hl=es-CO" target="_blank" rel="noopener">→ Visitar la página</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 8. Juego interactivo -->
+                        <div class="ac-item">
+                            <button type="button" class="ac-head" aria-expanded="false" aria-controls="ac-1-8">
+                                <span class="ac-num">8</span>
+                                <span class="ac-name">Juego interactivo</span>
+                                <span class="ac-icon" aria-hidden="true">+</span>
+                            </button>
+                            <div class="ac-body" id="ac-1-8">
+                                <div class="ac-body-inner">
+                                    <div class="ac-text">
+                                        <p>Pon a prueba lo que aprendiste sobre la etapa prelingüística. El juego se abre en otra pestaña.</p>
+                                        <a class="tc-link" href="https://account.quizflight.com/play?code=1158133&amp;assignment=1&amp;ins=1797011972000" target="_blank" rel="noopener">→ Jugar ahora</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </article>
+
+        <!-- ================= TARJETA 2: Una palabra ================= -->
+        <article class="tc-card">
+
+            <!-- IMAGEN DE LA TARJETA 2: guárdala como images/desarrollo_del_lenguaje/tarjeta_2.jpg y aparecerá sola -->
+            <div class="tc-media">
+                <span class="tc-num">2</span>
+                <i data-lucide="message-circle" class="tc-sin-foto" aria-hidden="true"></i>
+                <img src="images/desarrollo_del_lenguaje/tarjeta_2.jpg" alt="Niño diciendo sus primeras palabras" onerror="this.parentNode.classList.add('sin-imagen')">
+                <h3 class="tc-title">Una palabra<span class="tc-edad">12 a 18 meses</span></h3>
+            </div>
+
+            <div class="tc-body">
+                <button type="button" class="tc-btn" aria-expanded="false" aria-controls="tc-panel-2">
+                    <span class="tc-btn-text">Ver más</span>
+                    <span class="tc-arrow" aria-hidden="true">▾</span>
+                </button>
+            </div>
+
+            <div class="tc-panel" id="tc-panel-2">
+                <div class="tc-panel-inner">
+                    <div class="tc-content">
+
+                        <!-- ===== BOMBILLO: ¿SABÍAS QUE…? ===== -->
+                        <div class="dc">
+                            <button type="button" class="dc-btn" aria-expanded="false" aria-controls="dc-2">
+                            <span class="dc-label">¿Sabías que…?</span>
+                            <span class="dc-bulb">
+                            <svg class="dc-svg" viewBox="0 0 64 64" aria-hidden="true">
+                            <g class="dc-rays">
+                            <line x1="32" y1="3" x2="32" y2="9"/>
+                            <line x1="10" y1="11" x2="14.5" y2="15.5"/>
+                            <line x1="54" y1="11" x2="49.5" y2="15.5"/>
+                            <line x1="3" y1="29" x2="9" y2="29"/>
+                            <line x1="61" y1="29" x2="55" y2="29"/>
+                            </g>
+                            <path class="dc-glass" d="M32 12c-9.4 0-17 7.4-17 16.6 0 5.6 2.8 9.4 5.6 12.6 1.7 1.9 2.4 3.7 2.4 5.8v1h18v-1c0-2.1.7-3.9 2.4-5.8 2.8-3.2 5.6-7 5.6-12.6C49 19.4 41.4 12 32 12z"/>
+                            <path class="dc-fil" d="M26 31l4 5 2-3 2 3 4-5"/>
+                            <rect class="dc-base" x="23" y="49" width="18" height="4" rx="2"/>
+                            <rect class="dc-base" x="25" y="54" width="14" height="4" rx="2"/>
+                            <path class="dc-base" d="M29 59h6a3 3 0 0 1-6 0z"/>
+                            </svg>
+                            </span>
+                            </button>
+
+                            <div class="dc-pop" id="dc-2">
+                                <div class="dc-pop-inner">
+                                    <div class="dc-card">
+                                        <span class="dc-tag">Dato curioso</span>
+                                        <p>Un niño de 12 a 18 meses entiende más palabras de las que puede pronunciar. Su diccionario para entender es más grande que su diccionario para hablar, y eso nos pasa incluso a los adultos cuando aprendemos otro idioma.</p>
+                                        <p>También es interesante cómo cambia el tono de la voz del bebé cuando quiere decir algo. Por ejemplo, la palabra “leche” la puede decir en un tono suplicante para que le den más, en un tono de susto porque se le riega, o en un tono de pregunta para saber dónde está la leche.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 1. ¿En qué consiste? -->
+                        <div class="ac-item">
+                            <button type="button" class="ac-head" aria-expanded="false" aria-controls="ac-2-1">
+                                <span class="ac-num">1</span>
+                                <span class="ac-name">¿En qué consiste?</span>
+                                <span class="ac-icon" aria-hidden="true">+</span>
+                            </button>
+                            <div class="ac-body" id="ac-2-1">
+                                <div class="ac-body-inner">
+                                    <div class="ac-text">
+                                        <p>Entre el año y el año y medio, los niños sueltan sus primeras palabras, las cuales son pocas, a veces inventadas, pero cada una hace el trabajo de una oración completa.</p>
+                                        <p>En esta etapa podemos evidenciar las primeras palabras. Estos sonidos articulados suelen ser inventados y muy distintos de los de los adultos; aun así, en muchas lenguas las palabras para madre y padre se parecen (Gross, 2007).</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2. ¿Qué produce el niño o la niña? -->
+                        <div class="ac-item">
+                            <button type="button" class="ac-head" aria-expanded="false" aria-controls="ac-2-2">
+                                <span class="ac-num">2</span>
+                                <span class="ac-name">¿Qué produce el niño o la niña?</span>
+                                <span class="ac-icon" aria-hidden="true">+</span>
+                            </button>
+                            <div class="ac-body" id="ac-2-2">
+                                <div class="ac-body-inner">
+                                    <div class="ac-text">
+                                        <p>Las primeras palabras cumplen dos funciones principales:</p>
+                                        <ul>
+                                        <li><strong>Función expresiva:</strong> la palabra comunica estados internos, como placer o sorpresa.</li>
+                                        <li><strong>Función directiva:</strong> la palabra dirige la conducta de otros, por ejemplo para pedir atención.</li>
+                                        </ul>
+                                        <p>Para ello se utilizan las <strong>holofrases</strong>, que son oraciones formadas por una sola palabra. Por ejemplo, “leche” puede significar “quiero más leche” o “se cayó mi leche”. Se consideran precursoras de las oraciones porque van acompañadas de gestos y de tonos de voz.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3. ¿Qué comprende el niño o la niña? -->
+                        <div class="ac-item">
+                            <button type="button" class="ac-head" aria-expanded="false" aria-controls="ac-2-3">
+                                <span class="ac-num">3</span>
+                                <span class="ac-name">¿Qué comprende el niño o la niña?</span>
+                                <span class="ac-icon" aria-hidden="true">+</span>
+                            </button>
+                            <div class="ac-body" id="ac-2-3">
+                                <div class="ac-body-inner">
+                                    <div class="ac-text">
+                                        <p>El <strong>vocabulario receptivo</strong> del niño es mucho mayor que su <strong>vocabulario expresivo</strong>. Un niño que llama “guau-guau” a todos los animales pequeños igual elige la foto del perro cuando le piden un “guau-guau”.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 4. Ejemplos cotidianos -->
+                        <div class="ac-item">
+                            <button type="button" class="ac-head" aria-expanded="false" aria-controls="ac-2-4">
+                                <span class="ac-num">4</span>
+                                <span class="ac-name">Ejemplos cotidianos</span>
+                                <span class="ac-icon" aria-hidden="true">+</span>
+                            </button>
+                            <div class="ac-body" id="ac-2-4">
+                                <div class="ac-body-inner">
+                                    <div class="ac-text">
+                                        <ul>
+                                        <li><strong>“Leche”</strong> = “quiero más leche”.</li>
+                                        <li><strong>“Leche”</strong> = “se cayó mi leche”.</li>
+                                        <li><strong>“Guau-guau”</strong> para la mayoría de los animales pequeños.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 5. Video -->
+                        <div class="ac-item">
+                            <button type="button" class="ac-head" aria-expanded="false" aria-controls="ac-2-5">
+                                <span class="ac-num">5</span>
+                                <span class="ac-name">Video</span>
+                                <span class="ac-icon" aria-hidden="true">+</span>
+                            </button>
+                            <div class="ac-body" id="ac-2-5">
+                                <div class="ac-body-inner">
+                                    <div class="ac-text">
+                                        <!-- VIDEO DE LA TARJETA 2 (YouTube Short). Para cambiarlo, reemplaza el código después de /embed/ -->
+                                        <div class="vd-short"><iframe data-src="https://www.youtube.com/embed/xBJDGYoJHA4?enablejsapi=1" title="Video de la tarjeta 2" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 6. Lectura en español e inglés -->
+                        <div class="ac-item">
+                            <button type="button" class="ac-head" aria-expanded="false" aria-controls="ac-2-6">
+                                <span class="ac-num">6</span>
+                                <span class="ac-name">Lectura en español e inglés</span>
+                                <span class="ac-icon" aria-hidden="true">+</span>
+                            </button>
+                            <div class="ac-body" id="ac-2-6">
+                                <div class="ac-body-inner">
+                                    <div class="ac-text">
+                                        <div class="rd-grid">
+                                        <div class="rd-card">
+                                        <h4>Lectura en español</h4>
+                                        <p>Estudia a 800 bebés españoles con 1600 cuestionarios de los padres y 800 grabaciones. La edad más habitual de la primera palabra es 12 meses, y las más frecuentes son “papá” (296 bebés) y “mamá” (88). Ser niña, tener hermanos mayores y recibir más estimulación diaria se asocian con mejor desarrollo del lenguaje. Se centra en lo que dicen los niños a los 18 meses (Sanz-Simón, 2023).</p>
+                                        <a class="tc-link" href="https://doi.org/10.25115/oralia.v26i1.7884" target="_blank" rel="noopener">→ Ingresar a la fuente</a>
+                                        </div>
+                                        <div class="rd-card">
+                                        <h4>Lectura en inglés</h4>
+                                        <p>Evaluó a 24 bebés de 12 meses y siguió su vocabulario hasta los 18. Los bebés que no agruparon objetos en una categoría cuando se les repetían etiquetas distintas tenían, a los 12 y a los 18 meses, más vocabulario receptivo y productivo (Ferguson et al., 2015).</p>
+                                        <a class="tc-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4553367/" target="_blank" rel="noopener">→ Ingresar a la fuente</a>
+                                        </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 7. Página web recomendada -->
+                        <div class="ac-item">
+                            <button type="button" class="ac-head" aria-expanded="false" aria-controls="ac-2-7">
+                                <span class="ac-num">7</span>
+                                <span class="ac-name">Página web recomendada</span>
+                                <span class="ac-icon" aria-hidden="true">+</span>
+                            </button>
+                            <div class="ac-body" id="ac-2-7">
+                                <div class="ac-body-inner">
+                                    <div class="ac-text">
+                                        <p>A esta edad el niño entiende y usa palabras para objetos, acciones y personas comunes, y sigue indicaciones sencillas. También señala para pedir, hace gestos y mezcla cadenas de sonidos con algunas palabras reales. Si no cumple muchos hitos, se recomienda consultar a un logopeda o audiólogo.</p>
+                                        <p><strong>ASHA.</strong> <em>Communication Milestones: 13 to 18 Months</em>.</p>
+                                        <a class="tc-link" href="https://www.asha.org/public/developmental-milestones/communication-milestones-13-to-18-months/" target="_blank" rel="noopener">→ Visitar la página</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 8. Juego interactivo -->
+                        <div class="ac-item">
+                            <button type="button" class="ac-head" aria-expanded="false" aria-controls="ac-2-8">
+                                <span class="ac-num">8</span>
+                                <span class="ac-name">Juego interactivo</span>
+                                <span class="ac-icon" aria-hidden="true">+</span>
+                            </button>
+                            <div class="ac-body" id="ac-2-8">
+                                <div class="ac-body-inner">
+                                    <div class="ac-text">
+                                        <p>Pon a prueba lo que aprendiste sobre las primeras palabras.</p>
+                                        <div class="vd-yt"><iframe data-src="https://view.genially.com/6b1c9d9f34e5cb0fce61b68f" title="Juego: funciones del lenguaje y vocabulario infantil" allow="fullscreen" allowfullscreen></iframe></div>
+                                        <a class="tc-link" href="https://view.genially.com/6b1c9d9f34e5cb0fce61b68f" target="_blank" rel="noopener">→ Abrir el juego en otra pestaña</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </article>
+
+        <!-- ================= TARJETA 3: Lenguaje telegráfico ================= -->
+        <article class="tc-card">
+
+            <!-- IMAGEN DE LA TARJETA 3: guárdala como images/desarrollo_del_lenguaje/tarjeta_3.jpg y aparecerá sola -->
+            <div class="tc-media">
+                <span class="tc-num">3</span>
+                <i data-lucide="messages-square" class="tc-sin-foto" aria-hidden="true"></i>
+                <img src="images/desarrollo_del_lenguaje/tarjeta_3.jpg" alt="Niño combinando dos palabras" onerror="this.parentNode.classList.add('sin-imagen')">
+                <h3 class="tc-title">Lenguaje telegráfico<span class="tc-edad">18 a 30 meses</span></h3>
+            </div>
+
+            <div class="tc-body">
+                <button type="button" class="tc-btn" aria-expanded="false" aria-controls="tc-panel-3">
+                    <span class="tc-btn-text">Ver más</span>
+                    <span class="tc-arrow" aria-hidden="true">▾</span>
+                </button>
+            </div>
+
+            <div class="tc-panel" id="tc-panel-3">
+                <div class="tc-panel-inner">
+                    <div class="tc-content">
+
+                        <!-- ===== BOMBILLO: ¿SABÍAS QUE…? ===== -->
+                        <div class="dc">
+                            <button type="button" class="dc-btn" aria-expanded="false" aria-controls="dc-3">
+                            <span class="dc-label">¿Sabías que…?</span>
+                            <span class="dc-bulb">
+                            <svg class="dc-svg" viewBox="0 0 64 64" aria-hidden="true">
+                            <g class="dc-rays">
+                            <line x1="32" y1="3" x2="32" y2="9"/>
+                            <line x1="10" y1="11" x2="14.5" y2="15.5"/>
+                            <line x1="54" y1="11" x2="49.5" y2="15.5"/>
+                            <line x1="3" y1="29" x2="9" y2="29"/>
+                            <line x1="61" y1="29" x2="55" y2="29"/>
+                            </g>
+                            <path class="dc-glass" d="M32 12c-9.4 0-17 7.4-17 16.6 0 5.6 2.8 9.4 5.6 12.6 1.7 1.9 2.4 3.7 2.4 5.8v1h18v-1c0-2.1.7-3.9 2.4-5.8 2.8-3.2 5.6-7 5.6-12.6C49 19.4 41.4 12 32 12z"/>
+                            <path class="dc-fil" d="M26 31l4 5 2-3 2 3 4-5"/>
+                            <rect class="dc-base" x="23" y="49" width="18" height="4" rx="2"/>
+                            <rect class="dc-base" x="25" y="54" width="14" height="4" rx="2"/>
+                            <path class="dc-base" d="M29 59h6a3 3 0 0 1-6 0z"/>
+                            </svg>
+                            </span>
+                            </button>
+
+                            <div class="dc-pop" id="dc-3">
+                                <div class="dc-pop-inner">
+                                    <div class="dc-card">
+                                        <span class="dc-tag">Dato curioso</span>
+                                        <p>¿Sabías que los niños de 2 años hablan como si enviaran un telegrama antiguo?</p>
+                                        <p>Antes de los dos años, los niños aprenden palabras nuevas a una velocidad asombrosa de aproximadamente 20 palabras por día. Sin embargo, cuando empiezan a armar frases entre los 18 y 30 meses, su cerebro “ahorra espacio” eliminando conectores, artículos y verbos auxiliares, diciendo cosas como “Allí vaca” o “Juan leche”; pero nunca se equivocan en el orden de las palabras porque saben que cambiar el orden cambia el significado.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 1. ¿En qué consiste? -->
+                        <div class="ac-item">
+                            <button type="button" class="ac-head" aria-expanded="false" aria-controls="ac-3-1">
+                                <span class="ac-num">1</span>
+                                <span class="ac-name">¿En qué consiste?</span>
+                                <span class="ac-icon" aria-hidden="true">+</span>
+                            </button>
+                            <div class="ac-body" id="ac-3-1">
+                                <div class="ac-body-inner">
+                                    <div class="ac-text">
+                                        <p>Es la etapa 1 de las oraciones de dos palabras. Es una etapa universal en la que el niño pasa de decir palabras sueltas a combinarlas (aunque las diferencias individuales se vuelven más notables), aumentando continuamente su vocabulario y su comprensión de la gramática.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2. ¿Qué produce el niño o la niña? -->
+                        <div class="ac-item">
+                            <button type="button" class="ac-head" aria-expanded="false" aria-controls="ac-3-2">
+                                <span class="ac-num">2</span>
+                                <span class="ac-name">¿Qué produce el niño o la niña?</span>
+                                <span class="ac-icon" aria-hidden="true">+</span>
+                            </button>
+                            <div class="ac-body" id="ac-3-2">
+                                <div class="ac-body-inner">
+                                    <div class="ac-text">
+                                        <ul>
+                                        <li><strong>Lenguaje telegráfico:</strong> el niño utiliza únicamente las palabras que transmiten la mayor cantidad de información y omite los términos puramente gramaticales, como el verbo “ser/estar”, los plurales, las conjunciones o los posesivos.</li>
+                                        <li><strong>Orden rígido (sintaxis temprana):</strong> sus emisiones tienen un orden muy estricto para conservar el significado de la oración, lo que representa las primeras manifestaciones formales de la sintaxis.</li>
+                                        <li><strong>Imitación por reducción:</strong> al repetir frases de los adultos, las acortan manteniendo el orden original (por ejemplo, si el adulto dice “Juan está jugando con el perro”, el niño dice “juega perro”).</li>
+                                        <li><strong>Longitud media de la expresión (LME):</strong> hasta los 20 meses predominan las oraciones de una o dos palabras, pero hacia los 24 meses las frases más largas ya alcanzan de 4 a 5 palabras.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3. ¿Qué comprende el niño o la niña? -->
+                        <div class="ac-item">
+                            <button type="button" class="ac-head" aria-expanded="false" aria-controls="ac-3-3">
+                                <span class="ac-num">3</span>
+                                <span class="ac-name">¿Qué comprende el niño o la niña?</span>
+                                <span class="ac-icon" aria-hidden="true">+</span>
+                            </button>
+                            <div class="ac-body" id="ac-3-3">
+                                <div class="ac-body-inner">
+                                    <div class="ac-text">
+                                        <ul>
+                                        <li><strong>Conocimiento prelingüístico y relaciones:</strong> según la hipótesis de la cognición de Cromer (1974), el orden en que el niño une dos palabras refleja que ya comprende las relaciones entre los objetos.</li>
+                                        <li><strong>Dependencia del contexto y del orden:</strong> a diferencia de los adultos, que entienden frases pasivas aunque cambie el orden (“Juan bebe la leche” y “La leche es bebida por Juan”), el niño necesita el orden rígido de las palabras, los ademanes y el contexto inmediato para comprender y hacerse entender.</li>
+                                        <li><strong>Comprensión del habla dirigida:</strong> entiende mucho mejor cuando los adultos usan imitación con expansión (repetir lo que el niño dijo agregando las palabras gramaticales que le faltaron) o el “habla dirigida a un niño” (frases cortas, tono elevado y énfasis).</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 4. Ejemplos cotidianos -->
+                        <div class="ac-item">
+                            <button type="button" class="ac-head" aria-expanded="false" aria-controls="ac-3-4">
+                                <span class="ac-num">4</span>
+                                <span class="ac-name">Ejemplos cotidianos</span>
+                                <span class="ac-icon" aria-hidden="true">+</span>
+                            </button>
+                            <div class="ac-body" id="ac-3-4">
+                                <div class="ac-body-inner">
+                                    <div class="ac-text">
+                                        <ul>
+                                        <li><strong>“Allí vaca”</strong> para expresar “Allí hay una vaca”.</li>
+                                        <li><strong>“Juan leche”</strong> (o “Juan quiere leche”) como respuesta cuando le preguntan “¿Juan, quieres un poco de leche?”.</li>
+                                        <li><strong>“Papi sombrero”</strong> para decir “Papi usa sombrero”.</li>
+                                        <li><strong>“Juega perro”</strong> como imitación reducida de “Juan está jugando con el perro”.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 5. Video -->
+                        <div class="ac-item">
+                            <button type="button" class="ac-head" aria-expanded="false" aria-controls="ac-3-5">
+                                <span class="ac-num">5</span>
+                                <span class="ac-name">Video</span>
+                                <span class="ac-icon" aria-hidden="true">+</span>
+                            </button>
+                            <div class="ac-body" id="ac-3-5">
+                                <div class="ac-body-inner">
+                                    <div class="ac-text">
+                                        <!-- VIDEO DE LA TARJETA 3 (YouTube Short). Para cambiarlo, reemplaza el código después de /embed/ -->
+                                        <div class="vd-short"><iframe data-src="https://www.youtube.com/embed/fhzP0t6nYYw?enablejsapi=1" title="Video de la tarjeta 3" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 6. Lectura en español e inglés -->
+                        <div class="ac-item">
+                            <button type="button" class="ac-head" aria-expanded="false" aria-controls="ac-3-6">
+                                <span class="ac-num">6</span>
+                                <span class="ac-name">Lectura en español e inglés</span>
+                                <span class="ac-icon" aria-hidden="true">+</span>
+                            </button>
+                            <div class="ac-body" id="ac-3-6">
+                                <div class="ac-body-inner">
+                                    <div class="ac-text">
+                                        <div class="rd-grid">
+                                        <div class="rd-card">
+                                        <h4>Lectura en español</h4>
+                                        <p>Este artículo científico analiza cómo evoluciona el lenguaje infantil desde la fase prelingüística hasta las etapas lingüísticas más complejas. Explica de manera clara la transición entre las primeras palabras (holofrases) y la etapa telegráfica (emisión de dos palabras sin conectores gramaticales), detallando cómo se desarrollan simultáneamente la fonología, la semántica y la sintaxis en los niños.</p>
+                                        <a class="tc-link" href="https://www.redalyc.org/pdf/3498/349832321013.pdf" target="_blank" rel="noopener">→ Ingresar a la fuente</a>
+                                        </div>
+                                        <div class="rd-card">
+                                        <h4>Lectura en inglés</h4>
+                                        <p>Este estudio empírico explora el fenómeno del habla telegráfica (producción espontánea de palabras de contenido omitiendo artículos y morfemas gramaticales). Además, investiga un debate clave en psicolingüística: si es recomendable o no que los adultos y terapeutas usen frases telegráficas al hablarle a niños pequeños o con retrasos en el lenguaje, concluyendo que el habla gramatical completa de los adultos favorece mucho más el desarrollo sintáctico del niño.</p>
+                                        <a class="tc-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4987034/" target="_blank" rel="noopener">→ Ingresar a la fuente</a>
+                                        </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 7. Página web recomendada -->
+                        <div class="ac-item">
+                            <button type="button" class="ac-head" aria-expanded="false" aria-controls="ac-3-7">
+                                <span class="ac-num">7</span>
+                                <span class="ac-name">Página web recomendada</span>
+                                <span class="ac-icon" aria-hidden="true">+</span>
+                            </button>
+                            <div class="ac-body" id="ac-3-7">
+                                <div class="ac-body-inner">
+                                    <div class="ac-text">
+                                        <p>El portal oficial de crianza de UNICEF ofrece guías prácticas respaldadas por expertos en neurodesarrollo y psicolingüística sobre cómo estimular el lenguaje durante los primeros 1.000 días de vida. Es una herramienta muy útil para padres, cuidadores y estudiantes porque traduce la teoría científica en consejos cotidianos sobre cómo conversar, expandir el vocabulario y responder a las primeras combinaciones de palabras de los niños.</p>
+                                        <p><strong>UNICEF.</strong> <em>Habla con tu bebé</em>.</p>
+                                        <a class="tc-link" href="https://www.unicef.org/parenting/es/desarrollo-infantil/habla-con-tu-bebe-crianza" target="_blank" rel="noopener">→ Visitar la página</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 8. Juego interactivo -->
+                        <div class="ac-item">
+                            <button type="button" class="ac-head" aria-expanded="false" aria-controls="ac-3-8">
+                                <span class="ac-num">8</span>
+                                <span class="ac-name">Juego interactivo</span>
+                                <span class="ac-icon" aria-hidden="true">+</span>
+                            </button>
+                            <div class="ac-body" id="ac-3-8">
+                                <div class="ac-body-inner">
+                                    <div class="ac-text">
+                                        <p>Pon a prueba lo que aprendiste sobre el lenguaje telegráfico: 8 preguntas y una imagen oculta.</p>
+                                        <div class="vd-yt"><iframe data-src="https://view.genially.com/6b1c58bdca9b017c98a71ea3" title="Juego: lenguaje telegráfico infantil" allow="fullscreen" allowfullscreen></iframe></div>
+                                        <a class="tc-link" href="https://view.genially.com/6b1c58bdca9b017c98a71ea3" target="_blank" rel="noopener">→ Abrir el juego en otra pestaña</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </article>
+
+        <!-- ================= TARJETA 4: Oraciones más largas y complejas ================= -->
+        <article class="tc-card">
+
+            <!-- IMAGEN DE LA TARJETA 4: guárdala como images/desarrollo_del_lenguaje/tarjeta_4.jpg y aparecerá sola -->
+            <div class="tc-media">
+                <span class="tc-num">4</span>
+                <i data-lucide="book-open" class="tc-sin-foto" aria-hidden="true"></i>
+                <img src="images/desarrollo_del_lenguaje/tarjeta_4.jpg" alt="Niña contando una historia" onerror="this.parentNode.classList.add('sin-imagen')">
+                <h3 class="tc-title">Oraciones más largas y complejas<span class="tc-edad">30 meses a 4 o 5 años</span></h3>
+            </div>
+
+            <div class="tc-body">
+                <button type="button" class="tc-btn" aria-expanded="false" aria-controls="tc-panel-4">
+                    <span class="tc-btn-text">Ver más</span>
+                    <span class="tc-arrow" aria-hidden="true">▾</span>
+                </button>
+            </div>
+
+            <div class="tc-panel" id="tc-panel-4">
+                <div class="tc-panel-inner">
+                    <div class="tc-content">
+
+                        <!-- ===== BOMBILLO: ¿SABÍAS QUE…? ===== -->
+                        <div class="dc">
+                            <button type="button" class="dc-btn" aria-expanded="false" aria-controls="dc-4">
+                            <span class="dc-label">¿Sabías que…?</span>
+                            <span class="dc-bulb">
+                            <svg class="dc-svg" viewBox="0 0 64 64" aria-hidden="true">
+                            <g class="dc-rays">
+                            <line x1="32" y1="3" x2="32" y2="9"/>
+                            <line x1="10" y1="11" x2="14.5" y2="15.5"/>
+                            <line x1="54" y1="11" x2="49.5" y2="15.5"/>
+                            <line x1="3" y1="29" x2="9" y2="29"/>
+                            <line x1="61" y1="29" x2="55" y2="29"/>
+                            </g>
+                            <path class="dc-glass" d="M32 12c-9.4 0-17 7.4-17 16.6 0 5.6 2.8 9.4 5.6 12.6 1.7 1.9 2.4 3.7 2.4 5.8v1h18v-1c0-2.1.7-3.9 2.4-5.8 2.8-3.2 5.6-7 5.6-12.6C49 19.4 41.4 12 32 12z"/>
+                            <path class="dc-fil" d="M26 31l4 5 2-3 2 3 4-5"/>
+                            <rect class="dc-base" x="23" y="49" width="18" height="4" rx="2"/>
+                            <rect class="dc-base" x="25" y="54" width="14" height="4" rx="2"/>
+                            <path class="dc-base" d="M29 59h6a3 3 0 0 1-6 0z"/>
+                            </svg>
+                            </span>
+                            </button>
+
+                            <div class="dc-pop" id="dc-4">
+                                <div class="dc-pop-inner">
+                                    <div class="dc-card">
+                                        <span class="dc-tag">Dato curioso</span>
+                                        <p>Berko (1958, citado en Gross, 2007) les mostró a los niños una criatura inventada llamada <em>wug</em>. Al ver dos, los de 3 y 4 años dijeron “wugs”, aunque nunca habían oído esa palabra (p. 317).</p>
+                                        <!-- IMAGEN DEL WUG: guárdala como images/desarrollo_del_lenguaje/wug.jpg y aparecerá sola con su pie de foto -->
+                                        <div>
+                                        <img class="ac-img dc-img" src="images/desarrollo_del_lenguaje/wug.jpg" alt="Experimento del wug de Berko" onerror="this.parentNode.style.display='none'">
+                                        <p class="ac-cap">Tomado de Gross (2007, p. 317), sobre el experimento de Berko (1958).</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 1. ¿En qué consiste? -->
+                        <div class="ac-item">
+                            <button type="button" class="ac-head" aria-expanded="false" aria-controls="ac-4-1">
+                                <span class="ac-num">1</span>
+                                <span class="ac-name">¿En qué consiste?</span>
+                                <span class="ac-icon" aria-hidden="true">+</span>
+                            </button>
+                            <div class="ac-body" id="ac-4-1">
+                                <div class="ac-body-inner">
+                                    <div class="ac-text">
+                                        <p>A partir de los 30 meses, aproximadamente, el vocabulario crece con rapidez y las oraciones se alargan. El niño o la niña empieza a usar palabras gramaticales que antes omitía (Gross, 2007, p. 316).</p>
+                                        <p>Esta etapa (la etapa 2) dura hasta alrededor de los 4 o 5 años y, aunque puede variar según el idioma, el desarrollo de las reglas del lenguaje es universal. El cambio se nota en la extensión de las frases: a los 24 meses las más largas tienen de 4 a 5 palabras, y a los 30 meses pueden llegar a tener entre 8 y 10. Este avance se relaciona en gran medida con el crecimiento del vocabulario (Gross, 2007, p. 316).</p>
+                                        <blockquote><p>Para medirlo se usa la <strong>longitud media de la expresión (LME)</strong>, que resulta de dividir el número de palabras entre el número de oraciones. Por ejemplo, 300 palabras en 100 oraciones dan una LME de 3 (Gross, 2007, p. 316).</p></blockquote>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2. ¿Qué produce el niño o la niña? -->
+                        <div class="ac-item">
+                            <button type="button" class="ac-head" aria-expanded="false" aria-controls="ac-4-2">
+                                <span class="ac-num">2</span>
+                                <span class="ac-name">¿Qué produce el niño o la niña?</span>
+                                <span class="ac-icon" aria-hidden="true">+</span>
+                            </button>
+                            <div class="ac-body" id="ac-4-2">
+                                <div class="ac-body-inner">
+                                    <div class="ac-text">
+                                        <p>En esta etapa las frases se completan poco a poco. El niño o la niña va agregando verbos, artículos y otras palabras que antes omitía, y por eso sus mensajes se entienden cada vez mejor. También une dos ideas en una sola oración con conjunciones como “y” o “entonces” (Gross, 2007, p. 316).</p>
+                                        <ul>
+                                        <li>De “Papi sombrero” a “Papi usa sombrero” y luego a “Papi está usando un sombrero”.</li>
+                                        <li>“Tú juegas con la muñeca y yo juego con la pelota”.</li>
+                                        <li>De “Nena galleta” a “La nena come galleta” y luego a “La nena está comiendo una galleta y toma leche”.</li>
+                                        </ul>
+                                        <p>Además, aplica las reglas gramaticales a palabras que son irregulares. Dice “querí” en vez de “quise”, porque sigue el modelo de “comí” o “corrí”. Esto se conoce como <strong>sobrerregularización</strong> y muestra que no solo imita a los adultos, sino que está descubriendo cómo funciona el idioma (Gross, 2007, p. 317). Otro ejemplo: dice “se ha rompido” en vez de “se ha roto”.</p>
+                                        <p>Los niños no aprenden las palabras gramaticales al azar: tienden a adquirirlas en un orden general parecido, aunque cada uno a su propio ritmo (Gross, 2007, p. 316). Otros ejemplos de sobrerregularización son decir “tabúes” en lugar de “tabús” o “maníes” en lugar de “manís” (Gross, 2007, p. 317).</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3. ¿Qué comprende el niño o la niña? -->
+                        <div class="ac-item">
+                            <button type="button" class="ac-head" aria-expanded="false" aria-controls="ac-4-3">
+                                <span class="ac-num">3</span>
+                                <span class="ac-name">¿Qué comprende el niño o la niña?</span>
+                                <span class="ac-icon" aria-hidden="true">+</span>
+                            </button>
+                            <div class="ac-body" id="ac-4-3">
+                                <div class="ac-body-inner">
+                                    <div class="ac-text">
+                                        <p>Poco a poco entiende y aplica las reglas del idioma. Hacia los 4 o 5 años domina las básicas, aunque a los 5 todavía suelen costarle las oraciones pasivas, como “El cartero fue mordido por el perro” (Gross, 2007, p. 317).</p>
+                                        <p>Este proceso no termina a los 5 años: quedan muchas palabras irregulares por aprender y el desarrollo gramatical necesita varios años más (Gross, 2007, p. 317).</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 4. Ejemplos cotidianos -->
+                        <div class="ac-item">
+                            <button type="button" class="ac-head" aria-expanded="false" aria-controls="ac-4-4">
+                                <span class="ac-num">4</span>
+                                <span class="ac-name">Ejemplos cotidianos</span>
+                                <span class="ac-icon" aria-hidden="true">+</span>
+                            </button>
+                            <div class="ac-body" id="ac-4-4">
+                                <div class="ac-body-inner">
+                                    <div class="ac-text">
+                                        <ul>
+                                        <li><strong>Producción:</strong> al volver del jardín, una niña de 3 años cuenta “Yo poní el dibujo en la maleta y se ha abrido”. Usa oraciones largas y aplica reglas regulares a verbos irregulares.</li>
+                                        <li><strong>Comprensión:</strong> si le dicen “Guarda los carros y después lávate las manos”, entiende que son dos acciones.</li>
+                                        <li><strong>Comprensión con dificultad:</strong> ante “El perro fue perseguido por el gato”, puede creer que fue el perro quien persiguió.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 5. Video -->
+                        <div class="ac-item">
+                            <button type="button" class="ac-head" aria-expanded="false" aria-controls="ac-4-5">
+                                <span class="ac-num">5</span>
+                                <span class="ac-name">Video</span>
+                                <span class="ac-icon" aria-hidden="true">+</span>
+                            </button>
+                            <div class="ac-body" id="ac-4-5">
+                                <div class="ac-body-inner">
+                                    <div class="ac-text">
+                                        <!-- VIDEO DE LA TARJETA 4 (YouTube Short). Para cambiarlo, reemplaza el código después de /embed/ -->
+                                        <div class="vd-short"><iframe data-src="https://www.youtube.com/embed/zwxbuR9sNSs?enablejsapi=1" title="Video de la tarjeta 4" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 6. Lectura en español e inglés -->
+                        <div class="ac-item">
+                            <button type="button" class="ac-head" aria-expanded="false" aria-controls="ac-4-6">
+                                <span class="ac-num">6</span>
+                                <span class="ac-name">Lectura en español e inglés</span>
+                                <span class="ac-icon" aria-hidden="true">+</span>
+                            </button>
+                            <div class="ac-body" id="ac-4-6">
+                                <div class="ac-body-inner">
+                                    <div class="ac-text">
+                                        <div class="rd-grid">
+                                        <div class="rd-card">
+                                        <h4>Lectura en español</h4>
+                                        <p>Estudio con 278 niños mexicanos de 4 a 10 años que muestra un crecimiento claro del conocimiento morfológico entre los 4 y los 6 años (Granados Vázquez y Auza Benavides, 2012).</p>
+                                        <a class="tc-link" href="https://revistalenguaje.univalle.edu.co/index.php/lenguaje/article/download/4948/7086/13890" target="_blank" rel="noopener">→ Ingresar a la fuente</a>
+                                        </div>
+                                        <div class="rd-card">
+                                        <h4>Lectura en inglés</h4>
+                                        <p>Estudio sobre cómo niños hablantes de herencia del español, de 5 a 11 años, sobrerregularizan participios irregulares, como decir “decido” en vez de “dicho” (Baker Martínez y Shin, 2023).</p>
+                                        <a class="tc-link" href="https://www.mdpi.com/2226-471X/8/4/272" target="_blank" rel="noopener">→ Ingresar a la fuente</a>
+                                        </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 7. Página web recomendada -->
+                        <div class="ac-item">
+                            <button type="button" class="ac-head" aria-expanded="false" aria-controls="ac-4-7">
+                                <span class="ac-num">7</span>
+                                <span class="ac-name">Página web recomendada</span>
+                                <span class="ac-icon" aria-hidden="true">+</span>
+                            </button>
+                            <div class="ac-body" id="ac-4-7">
+                                <div class="ac-body-inner">
+                                    <div class="ac-text">
+                                        <p>Hitos del habla y el lenguaje de los 3 a los 5 años (en inglés).</p>
+                                        <p><strong>MyHealth Alberta.</strong> <em>Speech and language milestones, ages 3 to 5 years</em>.</p>
+                                        <a class="tc-link" href="https://myhealth.alberta.ca/Health/pages/conditions.aspx?hwid=ue5083" target="_blank" rel="noopener">→ Visitar la página</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 8. Juego interactivo -->
+                        <div class="ac-item">
+                            <button type="button" class="ac-head" aria-expanded="false" aria-controls="ac-4-8">
+                                <span class="ac-num">8</span>
+                                <span class="ac-name">Juego interactivo</span>
+                                <span class="ac-icon" aria-hidden="true">+</span>
+                            </button>
+                            <div class="ac-body" id="ac-4-8">
+                                <div class="ac-body-inner">
+                                    <div class="ac-text">
+                                        <p>Pon a prueba lo que aprendiste sobre las etapas del desarrollo del lenguaje.</p>
+                                        <div class="vd-yt"><iframe data-src="https://view.genially.com/6b1d9fb042f56d334728cec6" title="Juego: etapas del desarrollo del lenguaje infantil" allow="fullscreen" allowfullscreen></iframe></div>
+                                        <a class="tc-link" href="https://view.genially.com/6b1d9fb042f56d334728cec6" target="_blank" rel="noopener">→ Abrir el juego en otra pestaña</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </article>
+
+    </div>
+    <!-- end tc-grid -->
+
+</section>
+
+<!-- ================= FUENTES CONSULTADAS ================= -->
+
+<section class="src-section" id="fuentes">
+
+    <button
+        type="button"
+        class="src-toggle"
+        id="src-toggle"
+        aria-expanded="false"
+        aria-controls="src-panel">
+
+        <span class="src-cloud" aria-hidden="true">☁️</span>
+
+        <span class="src-label">
+            Fuentes consultadas
+        </span>
+
+        <span class="src-chevron" aria-hidden="true">
+            ▾
+        </span>
+
+    </button>
+<div class="src-panel" id="src-panel">
+    <div class="src-inner">
+        <div class="src-box">
+            <h3>Fuentes consultadas</h3>
+
+            <ul class="src-list">
+
+                <li class="src-item">
+                    <p class="src-ref">Baker Martínez, E. y Shin, N. (2023). Child heritage speakers’ overregularization of Spanish past participles. <em>Languages, 8</em>(4), 272.</p>
+                    <a class="src-link" href="https://www.mdpi.com/2226-471X/8/4/272" target="_blank" rel="noopener">Consultar fuente</a>
+                </li>
+
+                <li class="src-item">
+                    <p class="src-ref">Bejarano Gómez, A. (2026). <em>El lenguaje y comunicación: Etapas en el desarrollo del lenguaje</em> [Diapositivas de clase]. Curso de Psicología del Desarrollo.</p>
+                </li>
+
+                <li class="src-item">
+                    <p class="src-ref">Díez, M. C., Pacheco Sanz, D. I., de Caso, A. M., García, J. N. y García-Martín, E. (2009). El desarrollo de los componentes del lenguaje desde aspectos psicolingüísticos. <em>International Journal of Developmental and Educational Psychology, 2</em>(1), 129-135.</p>
+                    <a class="src-link" href="https://www.redalyc.org/pdf/3498/349832321013.pdf" target="_blank" rel="noopener">Consultar fuente</a>
+                </li>
+
+                <li class="src-item">
+                    <p class="src-ref">Ferguson, B., Havy, M. y Waxman, S. R. (2015). The precision of 12-month-old infants’ link between language and categorization predicts vocabulary size at 12 and 18 months. <em>Frontiers in Psychology, 6</em>, 1319.</p>
+                    <a class="src-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4553367/" target="_blank" rel="noopener">Consultar fuente</a>
+                </li>
+
+                <li class="src-item">
+                    <p class="src-ref">Fondo de las Naciones Unidas para la Infancia [UNICEF]. (s. f.). <em>Habla con tu bebé: Cómo estimular el desarrollo del lenguaje</em>.</p>
+                    <a class="src-link" href="https://www.unicef.org/parenting/es/desarrollo-infantil/habla-con-tu-bebe-crianza" target="_blank" rel="noopener">Consultar fuente</a>
+                </li>
+
+                <li class="src-item">
+                    <p class="src-ref">Granados Vázquez, L. y Auza Benavides, A. (2012). Evaluación del conocimiento morfológico mediante la prueba SPELT-II en niños hispanohablantes preescolares y escolares de escuela pública y privada. <em>Lenguaje, 40</em>(1), 183-208.</p>
+                    <a class="src-link" href="https://revistalenguaje.univalle.edu.co/index.php/lenguaje/article/download/4948/7086/13890" target="_blank" rel="noopener">Consultar fuente</a>
+                </li>
+
+                <li class="src-item">
+                    <p class="src-ref">Gross, R. (2007). Adquisición del lenguaje. En <em>Psicología: la ciencia de la mente y la conducta</em> (pp. 311-317). El Manual Moderno.</p>
+                </li>
+
+                <li class="src-item">
+                    <p class="src-ref">Kuhl, P. K. (2004). Early language acquisition: cracking the speech code. <em>Nature Reviews Neuroscience, 5</em>(11), 831-843.</p>
+                    <a class="src-link" href="https://doi.org/10.1038/nrn1533" target="_blank" rel="noopener">Consultar fuente</a>
+                </li>
+
+                <li class="src-item">
+                    <p class="src-ref">MyHealth Alberta. (s. f.). <em>Speech and language milestones, ages 3 to 5 years</em>.</p>
+                    <a class="src-link" href="https://myhealth.alberta.ca/Health/pages/conditions.aspx?hwid=ue5083" target="_blank" rel="noopener">Consultar fuente</a>
+                </li>
+
+                <li class="src-item">
+                    <p class="src-ref">National Institute on Deafness and Other Communication Disorders. (s. f.). <em>Speech and language developmental milestones</em>.</p>
+                    <a class="src-link" href="https://www.nidcd.nih.gov/health/speech-and-language" target="_blank" rel="noopener">Consultar fuente</a>
+                </li>
+
+                <li class="src-item">
+                    <p class="src-ref">Sanz-Simón, L. (2023). Las primeras palabras de los bebés españoles y sus factores de influencia. <em>Oralia: análisis del discurso oral, 26</em>(1), 119-145.</p>
+                    <a class="src-link" href="https://doi.org/10.25115/oralia.v26i1.7884" target="_blank" rel="noopener">Consultar fuente</a>
+                </li>
+
+                <li class="src-item">
+                    <p class="src-ref">Venker, C. E., Bolt, D. M., Meyer, A., Sindberg, H., Ellis Weismer, S. y Tager-Flusberg, H. (2015). Parent telegraphic speech use and spoken language in preschoolers with ASD. <em>Journal of Speech, Language, and Hearing Research, 58</em>(6), 1733-1746.</p>
+                    <a class="src-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4987034/" target="_blank" rel="noopener">Consultar fuente</a>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</div>
+
+</section>
+
+                </section>
+
+            </main>
+
+        </div>
+
+        <!-- ========================================================
+             BOTÓN VOLVER ARRIBA
+             Permite regresar rápidamente a la parte superior
+             de la página.
+             ======================================================== -->
+        <div class="go-top">
+
+            <a class="smoothscroll" title="Volver arriba" href="#top">
+
+                <i class="im im-arrow-up"></i>
+
+                <span></span>
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- end s-wrap -->
+
+
+
+    <!-- Java Script
+    ================================================== -->
+
+    <script src="js/jquery-3.2.1.min.js"></script>
+
+    <script src="js/plugins.js"></script>
+
+    <script src="js/main.js"></script>
+    <script src="js/buscador.js"></script>
+    <script src="js/videos.js"></script>
+    <script>
+(function () {
+
+    var btn = document.getElementById("src-toggle"),
+        panel = document.getElementById("src-panel");
+
+    if (!btn || !panel) return;
+
+    btn.addEventListener("click", function () {
+
+        var open = panel.classList.toggle("open");
+
+        btn.setAttribute(
+            "aria-expanded",
+            open ? "true" : "false"
+        );
+
+    });
+
+})();
+</script>
+
+<script>
+(function () {
+ 
+    var grid = document.getElementById("tc-grid");
+    if (!grid) return;
+ 
+    var cards = Array.prototype.slice.call(grid.querySelectorAll(".tc-card"));
+ 
+    function setBtn(card, abierta) {
+        var btn = card.querySelector(".tc-btn");
+        btn.setAttribute("aria-expanded", abierta ? "true" : "false");
+        btn.querySelector(".tc-btn-text").textContent = abierta ? "Ver menos" : "Ver más";
+    }
+ 
+    // Cierra todas las secciones desplegables de una tarjeta
+    function cerrarSecciones(card) {
+        card.querySelectorAll(".ac-item.open").forEach(function (item) {
+            item.classList.remove("open");
+            item.querySelector(".ac-head").setAttribute("aria-expanded", "false");
+        });
+    }
+ 
+    function abrir(card) {
+        grid.classList.add("hay-abierta");
+        card.classList.add("abierta");
+        setBtn(card, true);
+ 
+        cards.forEach(function (c) {
+            if (c === card) return;
+            c.classList.add("tc-oculta");
+            c._t = setTimeout(function () { c.hidden = true; }, 350);
+        });
+ 
+        setTimeout(function () {
+            card.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 80);
+    }
+ 
+    function cerrar(card) {
+        grid.classList.remove("hay-abierta");
+        card.classList.remove("abierta");
+        setBtn(card, false);
+        cerrarSecciones(card);
+ 
+        cards.forEach(function (c) {
+            if (c === card) return;
+            clearTimeout(c._t);
+            c.hidden = false;
+            void c.offsetWidth;
+            c.classList.remove("tc-oculta");
+        });
+    }
+ 
+    cards.forEach(function (card) {
+        card.querySelector(".tc-btn").addEventListener("click", function () {
+            if (card.classList.contains("abierta")) cerrar(card);
+            else abrir(card);
+        });
+    });
+ 
+    // Secciones: solo una abierta a la vez dentro de cada tarjeta
+    grid.addEventListener("click", function (e) {
+        var head = e.target.closest(".ac-head");
+        if (!head) return;
+ 
+        var item = head.parentNode;
+        var estabaAbierta = item.classList.contains("open");
+ 
+        cerrarSecciones(item.closest(".tc-card"));
+ 
+        if (!estabaAbierta) {
+            item.classList.add("open");
+            head.setAttribute("aria-expanded", "true");
+        }
+    });
+ 
+})();
+</script>
+
+<script>
+// Los juegos se cargan al abrir su sección, para que la página abra rápido
+document.getElementById("tc-grid").addEventListener("click", function (e) {
+    var head = e.target.closest(".ac-head");
+    if (!head) return;
+    head.parentNode.querySelectorAll("iframe[data-src]").forEach(function (f) {
+        f.src = f.getAttribute("data-src");
+        f.removeAttribute("data-src");
+    });
+});
+</script>
+
+<script>
+// ¿Sabías que…?: el bombillo muestra u oculta el dato, y se apaga al cerrar la tarjeta
+document.getElementById("tc-grid").addEventListener("click", function (e) {
+    var bombillo = e.target.closest(".dc-btn");
+    if (bombillo) {
+        var encendido = bombillo.parentNode.classList.toggle("on");
+        bombillo.setAttribute("aria-expanded", encendido ? "true" : "false");
+        return;
+    }
+    var tarjeta = e.target.closest(".tc-btn");
+    if (tarjeta) {
+        var card = tarjeta.closest(".tc-card");
+        if (card.classList.contains("abierta")) return;
+        card.querySelectorAll(".dc.on").forEach(function (dc) {
+            dc.classList.remove("on");
+            dc.querySelector(".dc-btn").setAttribute("aria-expanded", "false");
+        });
+    }
+});
+</script>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+    lucide.createIcons();
+</script>
+
+</body>
+
+</html>
